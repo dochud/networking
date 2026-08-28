@@ -1,504 +1,74 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101828">
-<title>FNIRSI LPM-10A Pocket Guide</title>
-<style>
-:root{
-  --bg:#0b1220; --panel:#121b2e; --panel2:#18243a; --text:#edf4ff; --muted:#9fb0c8;
-  --blue:#40a9ff; --green:#39d98a; --amber:#ffbf47; --red:#ff6b6b; --line:#2c3a53;
-}
-*{box-sizing:border-box} html{scroll-behavior:smooth}
-body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:linear-gradient(180deg,#0b1220,#0f1728 55%,#0b1220);color:var(--text)}
-button,input{font:inherit}
-a{color:#9ad0ff}
-.shell{max-width:1100px;margin:auto;padding:20px 16px 70px}
-.hero{padding:28px 0 18px}
-.eyebrow{color:var(--blue);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem}
-h1{font-size:clamp(2rem,7vw,4rem);line-height:.95;margin:.45rem 0 .8rem;letter-spacing:-.05em}
-.sub{color:var(--muted);max-width:760px;font-size:1.05rem;line-height:1.55}
-.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.badge{background:#17243a;border:1px solid var(--line);border-radius:999px;padding:7px 10px;color:#cfe3ff;font-size:.86rem}
-.search{position:sticky;top:0;z-index:10;padding:12px 0;background:linear-gradient(180deg,rgba(11,18,32,.98),rgba(11,18,32,.9),rgba(11,18,32,0));backdrop-filter:blur(8px)}
-.search input{width:100%;border:1px solid var(--line);background:#101a2d;color:white;border-radius:16px;padding:14px 16px;outline:none}
-.search input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(64,169,255,.12)}
-h2{margin:34px 0 14px;font-size:1.5rem}
-h3{margin:0 0 6px}
-.muted{color:var(--muted)}
-.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.panel{border:1px solid var(--line);background:linear-gradient(180deg,var(--panel),#0f192a);border-radius:22px;padding:18px}
-.cardimg{background:#0f1625;border:1px solid #24324a;border-radius:18px;padding:12px;display:grid;place-items:center;min-height:220px}
-.cardimg img{max-width:100%;max-height:260px;height:auto;display:block}
-.caption{color:var(--muted);font-size:.9rem;line-height:1.45;margin-top:10px}
-.port-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.port{border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:16px}
-.port .num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#06101d;font-weight:900;margin-bottom:10px}
-.port p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.45}
-.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.card{border:1px solid var(--line);background:linear-gradient(180deg,var(--panel),#0f192a);border-radius:20px;overflow:hidden}
-.card summary{list-style:none;cursor:pointer;padding:18px}
-.card summary::-webkit-details-marker{display:none}
-.topline{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-.title{font-weight:850;font-size:1.05rem}
-.desc{color:var(--muted);margin-top:6px;line-height:1.45;font-size:.93rem}
-.pill{white-space:nowrap;border:1px solid #38506f;color:#bcd9ff;background:#14233a;padding:5px 8px;border-radius:999px;font-size:.72rem}
-.body{padding:0 18px 18px;border-top:1px solid var(--line)}
-.body h4{margin:16px 0 8px}
-.body ol,.body ul{padding-left:20px;color:#dce7f8;line-height:1.55}
-.body li+li{margin-top:5px}
-.notice{border-radius:14px;padding:12px 14px;margin-top:12px;font-size:.9rem;line-height:1.45}
-.warn{background:rgba(255,191,71,.09);border:1px solid rgba(255,191,71,.35);color:#ffe1a3}
-.danger{background:rgba(255,107,107,.09);border:1px solid rgba(255,107,107,.35);color:#ffc1c1}
-.good{background:rgba(57,217,138,.08);border:1px solid rgba(57,217,138,.3);color:#b9f5d6}
-.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.quick div{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px}
-.quick b{display:block;margin-bottom:5px}
-.quick span{color:var(--muted);font-size:.88rem;line-height:1.4}
-.mini-list{margin:0;padding-left:18px;color:#dce7f8;line-height:1.55}
-.footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem;line-height:1.55}
-.hidden{display:none!important}
-@media(max-width:860px){.grid-2,.grid-3,.port-grid,.cards,.quick{grid-template-columns:1fr}}
-
-.task-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.task{border:1px solid var(--line);background:linear-gradient(180deg,#132039,#0f192a);border-radius:20px;padding:18px;position:relative;overflow:hidden}
-.task .stepnum{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#07111d;font-weight:900;margin-right:8px}
-.task h3{display:flex;align-items:center;gap:4px;margin-bottom:8px}
-.task p{margin:0;color:var(--muted);line-height:1.5}
-.task ol{padding-left:22px;line-height:1.55;margin-bottom:0}
-.ref-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
-.rj45{background:#0f1625;border:1px solid #24324a;border-radius:18px;padding:18px}
-.pins{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;margin-top:14px}
-.pin{border-radius:12px;padding:12px 6px;text-align:center;border:1px solid rgba(255,255,255,.12);min-width:0}
-.pin b{display:block;font-size:.78rem;margin-bottom:6px}
-.pin span{display:block;font-size:.73rem;line-height:1.2;font-weight:700}
-.pin small{display:block;margin-top:4px;color:rgba(0,0,0,.68);font-weight:800}
-.wo{background:linear-gradient(135deg,#f4f6f8 0 48%,#ff8a1f 48% 100%);color:#101820}
-.o{background:#f28c28;color:#101820}
-.wg{background:linear-gradient(135deg,#f4f6f8 0 48%,#34a853 48% 100%);color:#101820}
-.bl{background:#3b82f6;color:white}
-.wbl{background:linear-gradient(135deg,#f4f6f8 0 48%,#3b82f6 48% 100%);color:#101820}
-.g{background:#34a853;color:#101820}
-.wbr{background:linear-gradient(135deg,#f4f6f8 0 48%,#8b5e3c 48% 100%);color:#101820}
-.br{background:#8b5e3c;color:white}
-.orientation{border:1px dashed #4d6588;border-radius:16px;padding:14px;margin-top:12px;color:#dfeaff}
-.orientation strong{color:#fff}
-.memorise{font-size:1.05rem;font-weight:850;line-height:1.55;background:#14223a;border:1px solid #365174;border-radius:15px;padding:14px;margin-top:12px}
-.trouble{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.trouble details{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:0}
-.trouble summary{cursor:pointer;padding:15px;font-weight:800}
-.trouble .ans{padding:0 15px 15px;color:#dce7f8;line-height:1.55}
-.kbd{display:inline-block;padding:2px 7px;border:1px solid #51627d;border-bottom-width:2px;border-radius:6px;background:#152137;font-size:.83rem}
-.navchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.navchips a{text-decoration:none;border:1px solid #365174;border-radius:999px;padding:8px 11px;background:#132139;color:#cfe6ff;font-size:.84rem}
-@media(max-width:860px){.task-grid,.ref-grid,.trouble{grid-template-columns:1fr}.pins{gap:4px}.pin{padding:9px 3px}.pin span{font-size:.65rem}.pin b{font-size:.7rem}}
-
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f3f1eb">
+  <meta name="description" content="Interactive quick-reference guide for the FNIRSI LPM-10A network cable tester.">
+  <title>FNIRSI LPM-10A Quick Guide</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="shell">
-  <header class="hero">
-    <div class="eyebrow">Pocket guide</div>
-    <h1>FNIRSI<br>LPM-10A</h1>
-    <p class="sub">A clearer field guide to what each function does, which socket to use, and the quickest way to run the test. This version uses cleaned-up images based on your actual tester and receiver.</p>
-    <div class="badges">
-      <span class="badge">RJ45 / RJ11 tracing</span>
-      <span class="badge">PoE</span>
-      <span class="badge">Wiremap</span>
-      <span class="badge">Length</span>
-      <span class="badge">Port flash</span>
-      <span class="badge">NCV</span>
-    </div>
-    <div class="navchips">
-      <a href="#tasks">Common jobs</a>
-      <a href="#ports">Which port?</a>
-      <a href="#features">Features</a>
-      <a href="#reference">T568B reference</a>
-      <a href="#troubleshooting">Troubleshooting</a>
-    </div>
+<main class="app-shell">
+  <header class="topbar">
+    <div><p class="eyebrow">FNIRSI</p><h1>LPM-10A <span>Quick Guide</span></h1></div>
+    <button class="menu-button" id="open-menu" aria-label="Open reference menu"><i></i><i></i><i></i></button>
   </header>
 
-  <div class="search"><input id="search" type="search" placeholder="Search: PoE, scan, length, crimp…" aria-label="Search features"></div>
-
-
-  <section data-search id="tasks">
-    <h2>Common jobs</h2>
-    <p class="muted">Pick the job you are actually trying to do rather than remembering the tester's menu structure.</p>
-    <div class="task-grid">
-      <div class="task">
-        <h3>🧵 Test a newly-made Ethernet cable</h3>
-        <ol>
-          <li>Plug one end into <b>QC/CONT</b> on the transmitter.</li>
-          <li>Plug the far end into the <b>bottom RJ45</b> on the receiver.</li>
-          <li>Select <b>Cable Test</b>.</li>
-          <li>Confirm pins <b>1 → 8</b> are present in the correct order.</li>
-          <li>If it fails, use the T568B reference below to check both plugs.</li>
-        </ol>
+  <section class="hero">
+    <div class="intro"><p class="status"><b></b> <span id="screen-label">Screen 1</span></p><h2>Tap the function<br>on the tester</h2><p>Pick what you see on the LPM-10A screen for the shortest route to the answer.</p></div>
+    <div class="tester-wrap">
+      <div class="tester-photo" id="tester-photo">
+        <img id="screen-image" src="assets/transmitter-front.png" alt="FNIRSI transmitter showing screen 1">
+        <div class="screen-hotspots" id="screen-1" aria-label="Functions on transmitter screen 1">
+          <button class="hotspot cable" data-guide="cable" aria-label="Open Cable Test guide"><span>Cable Test</span></button>
+          <button class="hotspot scan" data-guide="scan" aria-label="Open SCAN guide"><span>SCAN</span></button>
+          <button class="hotspot flash" data-guide="flash" aria-label="Open FLASH guide"><span>FLASH</span></button>
+          <button class="hotspot length" data-guide="length" aria-label="Open Length guide"><span>Length</span></button>
+        </div>
+        <div class="screen-hotspots screen-two-hotspots is-hidden" id="screen-2" aria-label="Functions on transmitter screen 2">
+          <button class="hotspot qc" data-guide="qc" aria-label="Open QC Test guide"><span>QC Test</span></button>
+          <button class="hotspot speed" data-guide="speed" aria-label="Open Speed guide"><span>Speed</span></button>
+          <button class="hotspot poe" data-guide="poe" aria-label="Open PoE guide"><span>PoE</span></button>
+          <button class="hotspot setting" data-guide="setting" aria-label="Open Settings guide"><span>Settings</span></button>
+        </div>
       </div>
-      <div class="task">
-        <h3>🔎 Find an unknown cable</h3>
-        <ol>
-          <li>Use the transmitter's <b>trace/SCAN</b> interface.</li>
-          <li>Select <b>SCAN</b>.</li>
-          <li>Turn on the receiver and press <b>SCAN</b>.</li>
-          <li>Sweep the probe over the bundle.</li>
-          <li>Reduce sensitivity as you get close.</li>
-        </ol>
-      </div>
-      <div class="task">
-        <h3>💡 Find the switch port for a socket</h3>
-        <ol>
-          <li>Connect the live outlet to <b>Length/Flash/PoE</b>.</li>
-          <li>Select <b>FLASH</b>.</li>
-          <li>Look for the deliberately blinking link/activity LED at the switch.</li>
-        </ol>
-      </div>
-      <div class="task">
-        <h3>⚡ Check whether a cable has PoE</h3>
-        <ol>
-          <li>Connect the feed to <b>Length/Flash/PoE</b>.</li>
-          <li>Select <b>PoE</b>.</li>
-          <li>Read the voltage / pair / mode information shown by the tester.</li>
-        </ol>
-      </div>
-      <div class="task">
-        <h3>📏 Estimate the length of a run</h3>
-        <ol>
-          <li>Connect one end to <b>Length/Flash/PoE</b>.</li>
-          <li>Leave the remote end disconnected unless prompted otherwise.</li>
-          <li>Select <b>Length</b> and press <span class="kbd">M</span>.</li>
-        </ol>
-      </div>
-      <div class="task">
-        <h3>🪛 Trace a random low-voltage wire</h3>
-        <ol>
-          <li><b>De-energise the circuit.</b></li>
-          <li>Plug in the RJ11-to-crocodile lead.</li>
-          <li>Clip onto two conductors.</li>
-          <li>Select <b>SCAN</b> and trace it with the receiver.</li>
-        </ol>
-      </div>
+      <p class="tap-hint"><span>↑</span> Tap directly on a function tile</p>
     </div>
   </section>
 
-  <section data-search>
-    <h2>Your kit at a glance</h2>
-    <div class="grid-2">
-      <div class="panel">
-        <h3>Transmitter</h3>
-        <div class="cardimg"><img src="assets/transmitter-front.png" alt="FNIRSI LPM-10 transmitter front"></div>
-        <p class="caption">The colour-screen unit runs the main tests. Use the arrow buttons to pick a mode and press <b>M</b> to start/confirm.</p>
-        <ul class="mini-list">
-          <li><b>Cable Test</b> — end-to-end wiremap / continuity</li>
-          <li><b>SCAN</b> — inject a trace tone</li>
-          <li><b>FLASH</b> — identify a live switch port</li>
-          <li><b>Length</b> — estimate cable length</li>
-        </ul>
-      </div>
-      <div class="panel">
-        <h3>Receiver</h3>
-        <div class="cardimg"><img src="assets/receiver-front.png" alt="FNIRSI LPM-10 receiver front"></div>
-        <p class="caption">The wand/probe listens for the tone from the transmitter and also provides <b>NCV</b>, a flashlight, and the remote port used during cable testing.</p>
-        <ul class="mini-list">
-          <li><b>SCAN</b> button — listen for the trace tone</li>
-          <li><b>NCV</b> button — detect nearby AC voltage fields</li>
-          <li><b>Dial</b> — tracing sensitivity</li>
-          <li><b>Bottom RJ45</b> — remote end for cable/wiremap tests</li>
-        </ul>
-      </div>
-    </div>
+  <section class="screen-switcher" aria-label="Transmitter screens">
+    <button class="screen-tab active" data-screen="1"><b>01</b><span>Main functions<small>Cable, scan, flash, length</small></span></button>
+    <button class="screen-tab" data-screen="2"><b>02</b><span>More functions<small>QC, speed, PoE, settings</small></span></button>
   </section>
+</main>
 
-  <section data-search id="ports">
-    <h2>Which port do I use?</h2>
-    <div class="port-grid">
-      <div class="port">
-        <span class="num">1</span>
-        <h3>TRACE / wire-tracing socket</h3>
-        <p>Use this for <b>SCAN</b>. Plug in an Ethernet lead, RJ11 lead, or the RJ11-to-crocodile adapter when tracing a de-energised low-voltage pair.</p>
-      </div>
-      <div class="port">
-        <span class="num">8</span>
-        <h3>Length / Flash / PoE socket</h3>
-        <p>Use the socket printed <b>Length/Flash/PoE</b> for <b>Length</b>, <b>Port Flash</b>, <b>PoE</b>, and <b>Network Speed</b>.</p>
-      </div>
-      <div class="port">
-        <span class="num">9</span>
-        <h3>QC/CONT socket</h3>
-        <p>Use the socket printed <b>QC/CONT</b> for <b>Cable Test</b> / wiremap and the crimp/continuity-style checks.</p>
-      </div>
-    </div>
-
-    <div class="grid-2" style="margin-top:16px">
-      <div class="panel">
-        <h3>Transmitter side ports</h3>
-        <div class="cardimg"><img src="assets/transmitter-side-ports.png" alt="FNIRSI LPM-10 side ports"></div>
-        <p class="caption">On your actual unit, the two visible side sockets are clearly printed <b>Length/Flash/PoE</b> and <b>QC/CONT</b>. The tracing socket is the separate trace interface used for SCAN mode.</p>
-      </div>
-      <div class="panel">
-        <h3>Receiver ports</h3>
-        <div class="grid-2">
-          <div>
-            <div class="cardimg"><img src="assets/receiver-scan-port.png" alt="Receiver scan port"></div>
-            <p class="caption"><b>Top SCAN port:</b> this is the tracing/listening interface on the receiver.</p>
-          </div>
-          <div>
-            <div class="cardimg"><img src="assets/receiver-bottom-port.png" alt="Receiver bottom RJ45 port"></div>
-            <p class="caption"><b>Bottom RJ45:</b> use this as the far-end remote connection for cable/wiremap testing.</p>
-          </div>
-        </div>
-      </div>
-    </div>
+<div class="overlay is-hidden" id="guide-overlay">
+  <section class="sheet guide-sheet" role="dialog" aria-modal="true" aria-labelledby="guide-title">
+    <button class="close" data-close aria-label="Close">×</button><p class="eyebrow">QUICK GUIDE</p><h2 id="guide-title"></h2><p class="lead" id="guide-kicker"></p>
+    <div class="port-callout"><span>PORT</span><p id="guide-port"></p></div><ol id="guide-steps"></ol><div class="tip"><b>Good to know</b><p id="guide-tip"></p></div>
   </section>
-
-  <section data-search>
-    <h2>Quick start by job</h2>
-    <div class="quick">
-      <div><b>I’ve just terminated a CAT cable</b><span>Use <b>Cable Test</b>: transmitter <b>QC/CONT</b> port to one end, receiver <b>bottom RJ45</b> to the other end.</span></div>
-      <div><b>I need to find which cable is which</b><span>Use <b>SCAN</b>: transmitter trace socket + receiver in SCAN mode. Use the sensitivity dial to narrow it down.</span></div>
-      <div><b>I want to identify a live switch port</b><span>Use <b>FLASH</b> from the <b>Length/Flash/PoE</b> socket, then look for the blinking LED on the switch.</span></div>
-      <div><b>I want to know if the line has PoE</b><span>Use <b>PoE Test</b> from the <b>Length/Flash/PoE</b> socket.</span></div>
-      <div><b>I want a rough cable length</b><span>Use <b>Length</b> from the <b>Length/Flash/PoE</b> socket. Treat it as an estimate, not certification-grade TDR.</span></div>
-      <div><b>I’m near electrical wiring</b><span>Use <b>NCV</b> on the receiver for indication only. It warns of nearby AC voltage, but it does <b>not</b> prove a circuit is dead.</span></div>
-    </div>
-  </section>
-
-  <section id="features">
-    <h2>Features</h2>
-    <div class="cards" id="cards">
-
-      <details class="card" data-search>
-        <summary><div class="topline"><div><div class="title">🔎 SCAN — cable tracing</div><div class="desc">Find a cable in a bundle or follow its route.</div></div><span class="pill">Trace socket + receiver</span></div></summary>
-        <div class="body">
-          <h4>Use</h4>
-          <ol>
-            <li>Connect the cable to the transmitter trace / wire-tracing socket.</li>
-            <li>Select <b>SCAN</b> and choose Normal or Anti-interference.</li>
-            <li>Switch on the receiver and put it into <b>SCAN</b>.</li>
-            <li>Sweep the probe over the bundle. The strongest/loudest response is your target.</li>
-            <li>Reduce sensitivity as you get close to separate adjacent cables.</li>
-          </ol>
-          <div class="good"><b>With your crocodile lead:</b> plug the RJ11 end into the tracing socket and clip onto two conductors in a de-energised low-voltage cable.</div>
-          <div class="danger"><b>Important:</b> do not use the crocodile tracing lead on mains wiring.</div>
-        </div>
-      </details>
-
-      <details class="card" data-search>
-        <summary><div class="topline"><div><div class="title">🧭 Normal vs anti-interference trace</div><div class="desc">Two ways of listening for the transmitted tone.</div></div><span class="pill">SCAN mode</span></div></summary>
-        <div class="body">
-          <ul>
-            <li><b>Normal:</b> good for quick cable finding.</li>
-            <li><b>Anti-interference:</b> better in dense bundles or electrically noisy areas.</li>
-          </ul>
-          <div class="good">If several cables respond, switch to Anti-interference and lower the receiver sensitivity dial.</div>
-        </div>
-      </details>
-
-      <details class="card" data-search>
-        <summary><div class="topline"><div><div class="title">🧵 Cable Test — wiremap / continuity</div><div class="desc">Checks the Ethernet conductors for order and faults.</div></div><span class="pill">QC/CONT + receiver bottom RJ45</span></div></summary>
-        <div class="body">
-          <ol>
-            <li>Connect one end to the transmitter’s <b>QC/CONT</b> socket.</li>
-            <li>Connect the far end to the <b>bottom RJ45 socket on the receiver</b>.</li>
-            <li>Select <b>Cable Test</b> and start the test.</li>
-            <li>Read the pin sequence and look for opens, shorts or crossed pairs.</li>
-          </ol>
-          <div class="good">This is the normal first test after terminating a new network run.</div>
-        </div>
-      </details>
-
-      <details class="card" data-search>
-        <summary><div class="topline"><div><div class="title">🛠️ QC / continuity-style test</div><div class="desc">Use the QC/CONT port for cable continuity and related checks.</div></div><span class="pill">QC/CONT</span></div></summary>
-        <div class="body">
-          <ol>
-            <li>Insert the cable or terminated lead into the <b>QC/CONT</b> socket.</li>
-            <li>Select the relevant continuity / cable test mode on the transmitter.</li>
-            <li>Follow the on-screen prompt and compare the displayed result with the cable you expect.</li>
-          </ol>
-          <div class="warn">Because the paper guide is vague, the safest rule is: if the task is wiremap/continuity, start with <b>QC/CONT</b>.</div>
-        </div>
-      </details>
-
-      <details class="card" data-search>
-        <summary><div class="topline"><div><div class="title">📏 Length Test</div><div class="desc">Estimates cable length and can help indicate distance to a fault.</div></div><span class="pill">Length/Flash/PoE</span></div></summary>
-        <div class="body">
-          <ol>
-            <li>Connect one end of the cable to the <b>Length/Flash/PoE</b> socket.</li>
-            <li>Leave the far end disconnected unless the on-screen instructions say otherwise.</li>
-            <li>Select <b>Length</b>, choose the unit, then press <b>M</b> to measure.</li>
-          </ol>
-          <div class="warn"><b>Tip:</b> use it as a useful field estimate rather than a precision certification result.</div>
-        </div>
-      </details>
-
-      <details class="card" data-search>
-        <summary><div class="topline"><div><div class="title">💡 FLASH — identify a switch port</div><div class="desc">Find which switch/router port a wall socket lands on.</div></div><span class="pill">Length/Flash/PoE</span></div></summary>
-        <div class="body">
-          <ol>
-            <li>Connect the transmitter to the live network cable using the <b>Length/Flash/PoE</b> socket.</li>
-            <li>Select <b>FLASH</b> and start.</li>
-            <li>Go to the switch/router and look for the link/activity LED being flashed by the tester.</li>
-          </ol>
-          <div class="good">This is often faster than tracing tones when the cable is already patched into a live switch.</div>
-        </div>
-      </details>
-
-      <details class="card" data-search>
-        <summary><div class="topline"><div><div class="title">⚡ PoE Test</div><div class="desc">Detects whether an Ethernet feed carries Power over Ethernet and how it is supplied.</div></div><span class="pill">Length/Flash/PoE</span></div></summary>
-        <div class="body">
-          <ol>
-            <li>Connect the cable from the PoE source to the <b>Length/Flash/PoE</b> socket.</li>
-            <li>Select <b>PoE</b>.</li>
-            <li>Read the displayed power information and pairing/mode details.</li>
-          </ol>
-          <div class="warn">Think of it as a PoE detector/analyser rather than a full load-based PoE certification tool.</div>
-        </div>
-      </details>
-
-      <details class="card" data-search>
-        <summary><div class="topline"><div><div class="title">🚀 Network Speed Test</div><div class="desc">Checks negotiated Ethernet link rate and duplex.</div></div><span class="pill">Length/Flash/PoE</span></div></summary>
-        <div class="body">
-          <ol>
-            <li>Connect the live Ethernet link to the <b>Length/Flash/PoE</b> socket.</li>
-            <li>Select the network speed mode.</li>
-            <li>Read the negotiated speed — 10 / 100 / 1000 Mbit/s — and duplex mode.</li>
-          </ol>
-          <div class="warn">This is an Ethernet link negotiation check, not an Internet throughput test.</div>
-        </div>
-      </details>
-
-      <details class="card" data-search>
-        <summary><div class="topline"><div><div class="title">⚠️ NCV — non-contact voltage</div><div class="desc">Uses only the receiver to sense a nearby AC electric field.</div></div><span class="pill">Receiver only</span></div></summary>
-        <div class="body">
-          <ol>
-            <li>Switch on the receiver.</li>
-            <li>Press <b>NCV</b> to enter NCV mode.</li>
-            <li>Bring the probe tip close to a cable, socket or conductor.</li>
-            <li>The receiver sounds/indicates when it senses a nearby live AC field.</li>
-          </ol>
-          <div class="danger"><b>NCV is an indication only.</b> Do not use it to prove a circuit is dead.</div>
-        </div>
-      </details>
-
-      <details class="card" data-search>
-        <summary><div class="topline"><div><div class="title">🔦 Receiver flashlight</div><div class="desc">Simple work light built into the tracing wand.</div></div><span class="pill">Receiver only</span></div></summary>
-        <div class="body"><p>Press the flashlight button on the receiver to toggle the lamp.</p></div>
-      </details>
-
-      <details class="card" data-search>
-        <summary><div class="topline"><div><div class="title">🎧 Headphone output</div><div class="desc">Listen to the trace tone privately in noisy spaces.</div></div><span class="pill">Receiver</span></div></summary>
-        <div class="body"><p>Plug the supplied earpiece into the receiver if you want to hear the tracing signal without the external speaker.</p></div>
-      </details>
-
-      <details class="card" data-search>
-        <summary><div class="topline"><div><div class="title">🔋 Charging & controls</div><div class="desc">Rechargeable tester and receiver, plus core control reminders.</div></div><span class="pill">Both units</span></div></summary>
-        <div class="body">
-          <ul>
-            <li>Charge both units over USB-C.</li>
-            <li>Transmitter: arrow keys move around the menu; <b>M</b> confirms / starts.</li>
-            <li>Receiver: the dial changes tracing sensitivity, not link speed or voltage level.</li>
-            <li>If tracing seems too broad, lower the sensitivity and get closer to the cable bundle.</li>
-          </ul>
-        </div>
-      </details>
-    </div>
-  </section>
-
-
-  <section data-search id="reference">
-    <h2>Reference — T568B crimping order</h2>
-    <p class="muted">The bit worth having in your pocket every time you make a cable.</p>
-    <div class="ref-grid">
-      <div class="rj45">
-        <h3>T568B — pins 1 to 8</h3>
-        <div class="memorise">White/Orange → Orange → White/Green → Blue → White/Blue → Green → White/Brown → Brown</div>
-
-        <div class="pins" aria-label="T568B pin order">
-          <div class="pin wo"><b>1</b><span>White / Orange</span><small>W/O</small></div>
-          <div class="pin o"><b>2</b><span>Orange</span><small>O</small></div>
-          <div class="pin wg"><b>3</b><span>White / Green</span><small>W/G</small></div>
-          <div class="pin bl"><b>4</b><span>Blue</span><small>BL</small></div>
-          <div class="pin wbl"><b>5</b><span>White / Blue</span><small>W/BL</small></div>
-          <div class="pin g"><b>6</b><span>Green</span><small>G</small></div>
-          <div class="pin wbr"><b>7</b><span>White / Brown</span><small>W/BR</small></div>
-          <div class="pin br"><b>8</b><span>Brown</span><small>BR</small></div>
-        </div>
-
-        <div class="orientation">
-          <strong>Orientation that catches people out:</strong><br>
-          Hold the RJ45 plug with the <b>gold contacts facing you</b> and the <b>locking clip facing away/down</b>. Pin <b>1 is on the left</b>, pin <b>8 on the right</b>.
-        </div>
-
-        <div class="good notice">
-          <b>Straight-through cable:</b> use T568B at <b>both ends</b>. Modern Ethernet normally wants the same standard on both ends.
-        </div>
-      </div>
-
-      <div class="panel">
-        <h3>Crimping checklist</h3>
-        <ol class="mini-list">
-          <li>Strip only as much jacket as you need.</li>
-          <li>Untwist the pairs as little as possible.</li>
-          <li>Arrange the cores in the T568B order above.</li>
-          <li>Flatten and straighten them between your fingers.</li>
-          <li>Trim all eight conductors square and to equal length.</li>
-          <li>Push them fully into the plug — check every core reaches the nose.</li>
-          <li>Make sure the outer jacket goes under the strain-relief tab.</li>
-          <li>Crimp firmly once.</li>
-          <li>Test immediately with <b>Cable Test</b>.</li>
-        </ol>
-        <div class="warn notice">
-          <b>Gigabit gotcha:</b> 100BASE-TX can work with only two pairs, but 1000BASE-T uses all four pairs. A cable that “works” at 100M can still have a bad pair or bad termination.
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section data-search id="troubleshooting">
-    <h2>Troubleshooting</h2>
-    <div class="trouble">
-      <details>
-        <summary>Why does a gigabit link only negotiate at 100M?</summary>
-        <div class="ans">Start with <b>Cable Test</b>. Gigabit needs all four pairs. A missing conductor, poor crimp, split pair, or damaged termination can leave 100BASE-TX working while 1000BASE-T fails.</div>
-      </details>
-      <details>
-        <summary>Why does SCAN seem to find several cables?</summary>
-        <div class="ans">Tone can couple into adjacent cables. Switch to <b>Anti-interference</b>, turn the receiver sensitivity down, and move the probe physically closer to individual cables.</div>
-      </details>
-      <details>
-        <summary>Why can't I find the cable with SCAN?</summary>
-        <div class="ans">Check the transmitter is actually in <b>SCAN</b>, that the receiver is also in SCAN mode, increase sensitivity, and confirm you are using the tracing interface rather than QC/CONT or Length/Flash/PoE.</div>
-      </details>
-      <details>
-        <summary>When should I use FLASH instead of SCAN?</summary>
-        <div class="ans">Use <b>FLASH</b> when the outlet is already connected through to a powered Ethernet switch and you simply need the switch-port number. Use <b>SCAN</b> when tracing a loose, unpatched, hidden, or unknown cable.</div>
-      </details>
-      <details>
-        <summary>Can NCV prove that electrical wiring is safe?</summary>
-        <div class="ans">No. NCV is a nearby-field detector and can miss live conductors or react to adjacent ones. Treat it as a warning aid, not a proving-dead instrument.</div>
-      </details>
-      <details>
-        <summary>Can I tone a live low-voltage circuit with the crocodile lead?</summary>
-        <div class="ans">The safe default for this tester is <b>no</b>: de-energise the cable before attaching the crocodile tracing lead unless the manufacturer explicitly specifies that live voltage and range as supported.</div>
-      </details>
-    </div>
-  </section>
-
-  <div class="footer">
-    <b>Guide scope:</b> FNIRSI LPM-10A only. This page is designed as a practical field guide and uses cleaned-up images based on your actual hardware photos.
-  </div>
 </div>
 
-<script>
-const search=document.getElementById('search');
-search.addEventListener('input',()=>{
-  const q=search.value.trim().toLowerCase();
-  document.querySelectorAll('[data-search]').forEach(el=>{
-    el.classList.toggle('hidden',q && !el.innerText.toLowerCase().includes(q));
-  });
-});
-</script>
+<div class="overlay menu-overlay is-hidden" id="menu-overlay">
+  <nav class="menu-panel" aria-label="Reference menu">
+    <div class="menu-head"><div><p class="eyebrow">FIELD REFERENCE</p><h2>Everything else</h2></div><button class="close" data-close aria-label="Close">×</button></div>
+    <div class="menu-list">
+      <button data-ref="ports"><b>01</b><span>Which port?<small>Photos of every socket</small></span><i>→</i></button>
+      <button data-ref="t568b"><b>02</b><span>T568B order<small>Crimping reference</small></span><i>→</i></button>
+      <button data-ref="receiver"><b>03</b><span>Receiver &amp; NCV<small>Trace, sensitivity and voltage</small></span><i>→</i></button>
+      <button data-ref="more"><b>04</b><span>More functions<small>PoE, link speed and crimp test</small></span><i>→</i></button>
+      <button data-ref="trouble"><b>05</b><span>Troubleshooting<small>Fast fixes for common problems</small></span><i>→</i></button>
+    </div><p class="menu-foot">Built around your actual LPM-10A</p>
+  </nav>
+</div>
+
+<div class="overlay is-hidden" id="reference-overlay">
+  <section class="sheet reference" role="dialog" aria-modal="true" aria-labelledby="reference-title">
+    <button class="close" data-close aria-label="Close">×</button><p class="eyebrow">REFERENCE</p><h2 id="reference-title"></h2><div class="reference-copy" id="reference-copy"></div>
+  </section>
+</div>
+<script src="app.js"></script>
 </body>
 </html>
